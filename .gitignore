@@ -9,6 +9,7 @@ __pycache__/
 .python-version
 pyproject.toml
 uv.lock
+
 # Environment variables / secrets (uncomment if you add a .env file)
 # .env
 
