@@ -156,7 +156,7 @@ def portfolio_return(weights: np.ndarray, mean_returns: np.ndarray) -> float:
 def portfolio_volatility(weights: np.ndarray, cov_matrix: np.ndarray) -> float:
     """Annualized portfolio volatility: √(wᵀ Σ w) × √252."""
     port_variance = np.dot(weights, np.dot(cov_matrix, weights))
-    return float(math.sqrt(port_variance * TRADING_DAYS_PER_YEAR))
+    return float(math.sqrt(max(port_variance, 0.0) * TRADING_DAYS_PER_YEAR))
 
 
 def portfolio_sharpe(weights: np.ndarray,
@@ -910,7 +910,7 @@ with tab_portfolio:
             xaxis_title  = "Ticker",
             yaxis_title  = "Weight",
             yaxis_tickformat = ".0%",
-            yaxis_range  = [0, max(weights) * 1.25],
+            yaxis_range  = [0, max(max(weights) * 1.25, 0.1)],
             template     = "plotly_white",
             height       = 380,
         )
