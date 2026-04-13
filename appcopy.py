@@ -72,19 +72,27 @@ def download_prices(tickers: tuple, start: date, end: date) -> pd.DataFrame:
 
     # ── Handle partial data ────────────────────────────────────────────────
     # Drop any stock-ticker (not benchmark) with > 5 % missing values.
-    threshold      = 0.05 * len(prices_df)
-    dropped        = []
-    cols_to_check  = [c for c in prices_df.columns if c != BENCHMARK_TICKER]
+    dropped = []
+    cols_to_check = [c for c in prices_df.columns if c != BENCHMARK_TICKER]
     for col in cols_to_check:
-        if prices_df[col].isna().sum() > threshold:
+        if prices_df[col].isna().all():
             dropped.append(col)
             prices_df.drop(columns=col, inplace=True)
     failed.extend(dropped)
 
-    # Truncate to the overlapping date range and forward-fill minor gaps
-    prices_df.dropna(how="all", inplace=True)
+    # Forward-fill minor gaps first, then truncate to overlapping date range
     prices_df.ffill(inplace=True)
     prices_df.dropna(inplace=True)
+
+    # Check for remaining missing values after truncation
+    threshold = 0.05 * len(prices_df)
+    dropped2 = []
+    cols_to_check = [c for c in prices_df.columns if c != BENCHMARK_TICKER]
+    for col in cols_to_check:
+        if prices_df[col].isna().sum() > threshold:
+            dropped2.append(col)
+            prices_df.drop(columns=col, inplace=True)
+    failed.extend(dropped2)
 
     return prices_df, failed
 
