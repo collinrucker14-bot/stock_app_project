@@ -1,3 +1,22 @@
+# Virtual environment (managed by uv — do not upload to GitHub)
+.venv/
+ 
+# Python cache
+__pycache__/
+*.pyc
+ 
+# uv project files (Streamlit Cloud uses requirements.txt)
+.python-version
+pyproject.toml
+uv.lock
+ 
+# OS files
+.DS_Store
+Thumbs.db
+ 
+# Streamlit local config
+.streamlit/
+
 # Virtual environment (managed by uv — don't upload to GitHub)
 .venv/
 
