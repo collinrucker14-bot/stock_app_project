@@ -339,7 +339,7 @@ user_tickers = [t.strip().upper() for t in raw_ticker_input.split(",") if t.stri
 
 # ── Date range selection ──────────────────────────────────────────────────────
 default_end   = date.today()
-default_start = default_end - timedelta(days=5 * 365)   # default: 5-year window
+default_start = date(1990, 1, 1)   # default: 5-year window
 
 start_date = st.sidebar.date_input("Start Date", value=default_start)
 end_date   = st.sidebar.date_input("End Date",   value=default_end)
