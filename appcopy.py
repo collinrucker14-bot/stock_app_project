@@ -344,6 +344,8 @@ raw_ticker_input = st.sidebar.text_area(
 
 # Parse tickers — strip whitespace, uppercase, remove blanks
 user_tickers = [t.strip().upper() for t in raw_ticker_input.split(",") if t.strip()]
+# Remove duplicates while preserving order
+user_tickers = list(dict.fromkeys(user_tickers))
 
 # ── Date range selection ──────────────────────────────────────────────────────
 default_end   = date.today()
